@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sultan Trading Journal</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="dashboard-container">
+        <header>
+            <h1><i class="fa-solid fa-chart-line" style="color: #00ffcc;"></i> FAHRE SULTAN <span class="sub-title">Trading Journal</span></h1>
+            <p>Track your daily trades, analyze performance, and master the market.</p>
+        </header>
+
+        <div class="stats-container">
+            <div class="card total-profit-card">
+                <h3>Total Profit / Loss</h3>
+                <p id="total-pl">$0.00</p>
+            </div>
+            <div class="card win-rate-card">
+                <h3>Total Trades</h3>
+                <p id="total-trades">0</p>
+            </div>
+        </div>
+
+        <section class="form-section">
+            <h2><i class="fa-solid fa-plus"></i> Log New Trade</h2>
+            <form id="trade-form">
+                <div class="input-group">
+                    <label for="pair">Asset / Pair</label>
+                    <input type="text" id="pair" placeholder="e.g., EURUSD, BTC" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="type">Type</label>
+                    <select id="type" required>
+                        <option value="BUY">BUY</option>
+                        <option value="SELL">SELL</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label for="pnl">Profit / Loss ($)</label>
+                    <input type="number" step="0.01" id="pnl" placeholder="e.g., 150 or -50" required>
+                </div>
+
+                <button type="submit" class="btn-submit">Add Trade</button>
+            </form>
+        </section>
+
+        <section class="table-section">
+            <h2><i class="fa-solid fa-history"></i> Trade History</h2>
+            <div class="table-wrapper">
+                <table id="trades-table">
+                    <thead>
+                        <tr>
+                            <th>Pair / Asset</th>
+                            <th>Type</th>
+                            <th>Profit / Loss ($)</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="trades-list">
+                        </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
